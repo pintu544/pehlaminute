@@ -47,7 +47,8 @@ const localAlerts = (inbox: string) => readLocal<Alert[]>(storageKey(inbox), [])
   alert.source === "device" && alert.location.source === "sample"
     ? { ...alert, location: { source: "unavailable" }, landmark: null }
     : alert);
-export const hasOutboxStorage = (inbox: string) => !pendingLocalWrites.has(storageKey(inbox));
+export const hasOutboxStorage = (inbox: string) => !pendingLocalWrites.has(storageKey(inbox)) &&
+  !(pendingLocalWrites.has(ROOM_KEY) && readLocal(ROOM_KEY, null) === inbox);
 function update(inbox: string, updates: Alert[]) {
   const entries = mergeAlerts(localAlerts(inbox), updates);
   writeLocal(storageKey(inbox), entries);

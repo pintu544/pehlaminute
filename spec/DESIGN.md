@@ -5,3 +5,12 @@
 - The dashboard merges local and server state, reconciles retry and acceptance state, and calculates advisory facility rankings from bounds-checked coordinates. A facility fixture represents the Parsa example region only.
 - The SMS schema is PM1|id|lat,lng|sev|blood|contact|time|checksum. The checksum is for transmission errors. The PWA worker caches shell assets and pages only.
 - Largest risks are missing or paused motion events, false escalations, and volatile storage. Bound them with sensor status, a conservative severity gate, a visible deadline, test fixtures, a retry outbox, and explicit operational limits.
+
+## Judging edit · approved design
+
+- **Architecture.** Evidence replays the existing presets through `createDetector`. The first emitted result and its sample timestamp drive the table. Ride keeps its measured API receipt timestamp and adds a timed checklist with ordinary route links so the guide uses the same navigation as the existing cached shell.
+- **Data model.** Record the trace impact timestamp with the fixture definition and define expected severity independently of the replay. Calculate decision latency, guard checks passed and modeled handoff difference at render time. Reuse the configured countdown duration.
+- **API contracts.** Keep `/api/alerts`, inbox storage, facility ranking and PM1 encoding as they are. Reuse the existing delivery and storage status for fallback copy. Link directly to the existing decoder from the packet actions.
+- **Interface.** Keep the night-highway palette and existing `Bi` label pattern. On Responder, lead with source, location, current handoff state and its available action. Keep ranked facilities and timeline next in reading order and align the empty state with the Ride and SMS entry points.
+- **Audience patterns.** Pixel Personal Safety pairs a suspected crash with a chance to respond and shares location in its supported emergency flow. Make the PehlaMinute cancel and location states equally clear. ERSS uses a distinct emergency intake and dispatch workflow. Keep PehlaMinute demo receipt, acceptance and assignment visibly separate from actual dispatch. Sources and dates are in `research.md`.
+- **Risks.** Fixture time can be confused with browser elapsed time, and an assumed call can be mistaken for field evidence. Label both at the metric and present the arithmetic. The browser can report connectivity while the API is unavailable or storage fails. Show delivery and storage state independently. Use browser QA for cold and warm states, offline reload and mobile wrapping.

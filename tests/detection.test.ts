@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { classify, createDetector, motionG, thresholds } from "../lib/detection";
-import { presets, presetSamples } from "../lib/presets";
+import { firstPresetDecision, presets, presetSamples } from "../lib/presets";
 
 const [crash, pothole, drop, sliding] = presets;
+
+it.each([
+  [crash, "severe", 2000],
+  [sliding, "severe", 5200],
+  [pothole, "none", 2000],
+  [drop, "minor", 2000],
+] as const)("reports the first streaming decision for $id", (preset, severity, latencyMs) => {
+  expect(firstPresetDecision(preset)).toEqual({ severity, latencyMs });
+});
 
 describe("shared crash classifier", () => {
   it("escalates the moving severe crash fixture", () => {

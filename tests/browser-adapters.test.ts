@@ -39,6 +39,30 @@ describe("browser adapter fallback", () => {
     expect(writeLocal(key, [{ id: "queued" }])).toBe(false);
     expect(readLocal(key, [])).toEqual([{ id: "queued" }]);
   });
+
+  it("reports the queue as volatile when its original inbox key could not be saved", async () => {
+    vi.resetModules();
+    const store = await import("../lib/browser-store");
+    const data = new Map<string, string>();
+    let blockedKey = "pm:room";
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => data.get(key),
+      setItem: (key: string, value: string) => {
+        if (key === blockedKey) throw new DOMException("Storage full", "QuotaExceededError");
+        data.set(key, value);
+      },
+    });
+    const inbox = store.browserInbox();
+    const outbox = `pm:alerts:${inbox}`;
+    expect(store.writeLocal(outbox, [])).toBe(true);
+    expect(store.hasOutboxStorage(inbox)).toBe(false);
+
+    blockedKey = outbox;
+    expect(store.writeLocal("pm:room", inbox)).toBe(true);
+    expect(store.hasOutboxStorage(inbox)).toBe(true);
+    expect(store.writeLocal(outbox, [{ id: "queued" }])).toBe(false);
+    expect(store.hasOutboxStorage(inbox)).toBe(false);
+  });
 });
 
 describe("alert delivery retry queue", () => {

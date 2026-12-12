@@ -32,12 +32,16 @@ PehlaMinute gives riders a bilingual 15-second cancel window for a severe estima
 
 | Time | Action |
 | --- | --- |
-| 0–9 s | On **Ride**, run **गड्ढे का झटका / Pothole false alarm** and see no countdown. Run **फ़ोन गिरना / Phone drop** and tap **मैं ठीक हूँ / I’m OK** on the 60-second check-in. |
-| 9–28 s | Run **फिसलती टक्कर / Sliding crash**. It replays four seconds of tumbling, then stillness. Let the 15-second severe countdown expire. Show **Demo alert sent**, **SAMPLE LOCATION** and the **classification → API receipt** time. |
-| 28–46 s | Open **Responder** and **Accept alert**. Show **Stabilise nearest**, **Definitive trauma**, and an **Over budget** row. Keep Sitalpur selected and click **Assign facility**. |
-| 46–60 s | Open **Bystander** for Hindi first aid, call links and the QR. Open **Evidence** for official figures, synthetic traces and prototype limits. |
+| 0–20 s | From the walkthrough on **Ride**, run the **Severe crash** preset and let the 15-second countdown expire. Show the demo API receipt and sample location. |
+| 20–40 s | Open **Responder**, accept the demo alert, and assign the selected sample facility. |
+| 40–50 s | Open **Bystander** to show the Hindi first-aid steps and QR. |
+| 50–60 s | Open **Evidence** to compare the four synthetic detector decisions and the illustrative timing estimate. |
 
-Extra checks. Run **Severe crash** and cancel its 15-second window, or let **Phone drop** expire to see **Check-in escalation**. For the offline path, load the production app online once, switch DevTools offline and run **Severe crash**. When **Alert queued** appears, click **कॉपी / Copy packet**. Open **Responder**, paste the full SMS in **SMS packet decoder**, and click **पैकेट जाँचें / Decode packet**. Reconnect and watch the receipt update. The **Share dashboard** link opens the same demo inbox on another browser that reaches the same server process. Use test data and only share the link with your test responder.
+For the guard cases, run **Pothole false alarm** to see no alert and **Phone drop** to see the minor check-in. Cancel the check-in to suppress the alert or let it expire to see a minor demo alert.
+
+For the offline path, load the production app online first so its pages can cache. Then switch DevTools offline and run **Severe crash**. When **Alert queued** appears, use **Copy packet**, follow **Decode in Responder**, and paste the full message or its PM1 line. The decoder runs on the page and leaves the inbox unchanged. Reconnect with the app open and watch the queued alert reach the demo API. If browser storage fails, copy the packet before leaving or reloading the tab. If the API rejects the packet permanently, use the manual SMS option. Carrier SMS requires service and a manual press of Send. For the simulation, enter a test recipient yourself.
+
+The **Share dashboard** link opens the same demo inbox from another browser that can reach the same server process. Use test data and share the link only with your test responder.
 
 ## 6. Tech/architecture
 
@@ -50,14 +54,16 @@ Extra checks. Run **Severe crash** and cancel its 15-second window, or let **Pho
 
 ## 7. Evidence & honest limits
 
-| Synthetic trace | What the harness checks |
-| --- | --- |
-| Moving severe crash | 7.8 g, 48 km/h drop proxy, sustained stillness → 15-second countdown |
-| Pothole | 4.5 g, continued movement → no alert |
-| Phone drop | 6.3 g, 2 km/h pre-speed, sustained stillness → 60-second minor check-in |
-| Sliding crash | 7.8 g, four seconds of tumbling, then sustained stillness → 15-second countdown |
+| Synthetic trace | First streaming decision | Impact to decision |
+| --- | --- | --- |
+| Moving severe crash | Severe, 15-second countdown | 2.0 s |
+| Pothole | No alert | 2.0 s |
+| Phone drop | Minor, 60-second check-in | 2.0 s |
+| Sliding crash | Severe, 15-second countdown | 5.2 s |
 
-Tests also cover the detector window and GPS downgrade, countdown deadline boundaries, readable PM1 round trips and corruption, location fallback, the two facility recommendations, API guards and retry behavior. The sending browser measures **classification → API receipt**. It includes the 15- or 60-second window, location lookup, queue delay and request round-trip. Impact-to-classification time and real-world response are outside this measurement. The traces are synthetic and establish no field accuracy or health outcome.
+Evidence derives these timings from the fixture clock at render time. An assumed 60-second manual call to communicate location yields illustrative preparation savings of **43.0 s** and **39.8 s** for the two severe traces. The model subtracts synthetic detector time and the 15-second cancel window. It excludes transmission, API receipt and response time.
+
+Tests also cover the detector window and GPS downgrade, countdown boundaries, PM1 round trips and corruption, location fallback, facility recommendations, API guards and retry behavior. The sending browser measures **classification → API receipt**. It includes the countdown, location lookup, queue delay and request round-trip. The prototype has yet to establish field accuracy or health outcomes.
 
 Phone sensors are uncertified. Permission, GPS accuracy, speech, vibration and background suspension vary by device. Closing or suspending the page can delay or stop monitoring and delivery. Sample facilities, bed counts, blood banks and ETAs are illustrative. The bystander guide uses Indian first-aid framing and provides manual 112/108 call links. The demo inbox uses a shared link as access control and needs production-grade identity and retention controls before handling real incident data.
 

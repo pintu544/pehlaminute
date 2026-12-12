@@ -22,6 +22,26 @@ const PROFILE_KEY = "pm:profile";
 const LOG_KEY = "pm:false-alarms";
 type CanceledRun = { at: number; source: string; peakG: number };
 
+function JudgeWalkthrough() {
+  return <section className="panel judge-guide" aria-labelledby="judge-title">
+    <div className="panel-top">
+      <h2 id="judge-title"><Bi hi="60 सेकंड में डेमो" en="60-second judge walkthrough"/></h2>
+      <span className="tag amber">SIMULATED</span>
+    </div>
+    <ol className="judge-steps">
+      <li><span className="mono">0–20 s</span><div><a href="#simulate-crash"><Bi hi="गंभीर टक्कर चलाएँ" en="Find Severe crash preset"/></a>
+        <p><Bi hi="सिम्युलेशन चलाकर काउंटडाउन पूरा होने दें।"
+          en={`Run the preset and let the ${CANCEL_WINDOW_MS / 1000}-second countdown expire.`}/></p></div></li>
+      <li><span className="mono">20–40 s</span><div><a href="/dashboard"><Bi hi="रिस्पॉन्डर खोलें" en="Open Responder"/></a>
+        <p><Bi hi="डेमो अलर्ट स्वीकारें और नमूना केंद्र चुनें।" en="Accept the demo alert and assign a sample facility."/></p></div></li>
+      <li><span className="mono">40–50 s</span><div><a href="/bystander"><Bi hi="प्राथमिक मदद देखें" en="Open Bystander"/></a>
+        <p><Bi hi="हिंदी निर्देश और QR देखें।" en="Show the Hindi instructions and QR."/></p></div></li>
+      <li><span className="mono">50–60 s</span><div><a href="/evidence#detector-evidence"><Bi hi="साक्ष्य देखें" en="Open Evidence"/></a>
+        <p><Bi hi="चार ट्रेस के नतीजे और समय का अनुमान देखें।" en="Compare four trace decisions and the time estimate."/></p></div></li>
+    </ol>
+  </section>;
+}
+
 function Trace({ samples, reading }: { samples: number[]; reading?: Reading }) {
   const width = 640;
   const points = samples.map((g, index) => `${index * (width / Math.max(1, samples.length - 1))},${108 - Math.min(g, 9) * 10.6}`);
@@ -303,15 +323,30 @@ export function Ride() {
     <section className="page-head ride-head">
       <div><h1><Bi hi="राइड सुरक्षा" en="Ride monitor"/></h1>
       <p>संभावित टक्कर पहचानें और मदद तक सूचना पहुँचाएँ।<br/><span lang="en">Detect a possible crash and hand off an alert.</span></p></div>
-      <div className="heading-meta"><span className="tag"><span className="signal-dot"/> THEME 03 · EMERGENCY CARE</span><span className={online ? "muted" : "accent"}>{online ? "Prototype · Online" : "Prototype · Offline"}</span></div>
+      <div className="heading-meta"><span className="tag"><span className="signal-dot"/> THEME 03 · EMERGENCY CARE</span><span className={online ? "muted" : "accent"}>{online ? "Prototype · Online" : "Prototype · Offline"}</span>
+        <a className="button secondary" href="#arm-ride"><Icon name="power" size={17}/><span><Bi hi="राइड मोड पर जाएँ" en="Go to ride controls"/></span></a>
+      </div>
     </section>
 
     <div className="ride-grid">
+      <JudgeWalkthrough/>
+      <section className="panel simulations" aria-labelledby="simulation-title">
+        <div className="panel-top"><div className="section-title"><span className="section-icon"><Icon name="impact"/></span><h2 id="simulation-title"><Bi hi="दुर्घटना सिम्युलेटर" en="Crash simulator"/></h2></div><span className="tag amber">SIMULATED</span></div>
+        <p className="muted sim-note">एक परिदृश्य आज़माएँ। / Run a preset through the same detector as live motion.</p>
+        <div className="preset-list">{presets.map((preset) => <button key={preset.id} id={`simulate-${preset.id}`} type="button"
+          disabled={preparing || Boolean(incident)} className={`preset preset-${preset.id}`}
+          onClick={() => simulate(preset)}>
+          <span className="preset-icon"><Icon name={preset.icon} size={22}/></span>
+          <span><strong><Bi hi={preset.hi} en={preset.en}/></strong><small>{preset.detail}</small></span>
+          <Icon name="arrow" size={17}/>
+        </button>)}</div>
+        <div className="sim-foot"><Icon name="pin" size={15}/> सैंपल स्थान / Parsa, Bihar sample location</div>
+      </section>
       <section className="panel monitor" aria-labelledby="monitor-title">
         <div className="panel-top"><div className="section-title"><span className="section-icon"><Icon name="activity"/></span><h2 id="monitor-title"><Bi hi="राइड मोड" en="Ride mode"/></h2></div><span className={sensor === "live" ? "tag good" : "tag"}><span className="signal-dot"/>{sensorText[sensor]}</span></div>
         <div className="arm-bar">
           <div><strong lang="hi">{armed ? "निगरानी चालू है" : "सेंसर चालू करें"}</strong><p>{armed ? "Keep this screen open during the ride." : "Arm while stopped. Keep this screen open to monitor motion."}</p></div>
-          <button type="button" className="button primary arm-button" aria-pressed={armed} disabled={sensor === "permission"} onClick={() => { void toggleRide(); }}>
+          <button id="arm-ride" type="button" className="button primary arm-button" aria-pressed={armed} disabled={sensor === "permission"} onClick={() => { void toggleRide(); }}>
             <Icon name="power"/> <Bi hi={armed ? "राइड बंद करें" : "राइड चालू करें"} en={armed ? "Disarm ride mode" : "Arm ride mode"}/>
           </button>
         </div>
@@ -324,18 +359,6 @@ export function Ride() {
         <div className="monitor-foot"><span><Icon name="pin" size={15}/> {gps ? "GPS fix available" : "GPS unavailable"}</span><span>{reading ? reading.label : "Foreground monitoring"}</span></div>
       </section>
 
-      <section className="panel simulations" aria-labelledby="simulation-title">
-        <div className="panel-top"><div className="section-title"><span className="section-icon"><Icon name="impact"/></span><h2 id="simulation-title"><Bi hi="दुर्घटना सिम्युलेटर" en="Crash simulator"/></h2></div><span className="tag amber">SIMULATED</span></div>
-        <p className="muted sim-note">एक परिदृश्य आज़माएँ। / Run a preset through the same detector as live motion.</p>
-        <div className="preset-list">{presets.map((preset) => <button key={preset.id} type="button"
-          disabled={preparing || Boolean(incident)} className={`preset preset-${preset.id}`}
-          onClick={() => simulate(preset)}>
-          <span className="preset-icon"><Icon name={preset.icon} size={22}/></span>
-          <span><strong><Bi hi={preset.hi} en={preset.en}/></strong><small>{preset.detail}</small></span>
-          <Icon name="arrow" size={17}/>
-        </button>)}</div>
-        <div className="sim-foot"><Icon name="pin" size={15}/> सैंपल स्थान / Parsa, Bihar sample location</div>
-      </section>
     </div>
     <p className="ride-status" role="status">{status}</p>
 
@@ -386,8 +409,8 @@ export function Ride() {
       {incident && <div className="countdown-content">
         <div className="countdown-top"><Icon name="alert" size={32}/><span className={`tag ${checkIn ? "amber" : "red"}`}>{incident.reading.source === "simulated" ? "SIMULATED" : "DEVICE MOTION"}</span></div>
         <h2 id="countdown-title"><Bi hi={checkIn ? "क्या आप ठीक हैं?" : "संभावित दुर्घटना"} en={checkIn ? "Minor check-in" : "Possible crash detected"}/></h2>
-        <p id="countdown-description">समय पूरा होने पर डेमो अलर्ट भेजा जाएगा।<br/>
-          <span lang="en">{checkIn ? "After 60 seconds, this check-in sends a minor demo alert." : "After 15 seconds, the app sends a severe demo alert."}</span></p>
+        <p id="countdown-description">समय पूरा होने पर ऐप डेमो अलर्ट तैयार करके भेजने की कोशिश करेगा।<br/>
+          <span lang="en">{`After ${incident.duration / 1000} seconds, the app prepares a ${checkIn ? "minor" : "severe"} demo alert and attempts delivery.`}</span></p>
         <div className="timer mono" role="timer" aria-label={`${seconds} सेकंड बाकी / ${seconds} seconds remaining`}>{String(seconds).padStart(2, "0")}</div>
         <span className="sr-only" aria-live="polite" aria-atomic="true">{seconds <= 5 ? "5 सेकंड या कम / 5 seconds or less" : seconds <= 10 ? "10 सेकंड या कम / 10 seconds or less" : ""}</span>
         <div className="countdown-track" aria-hidden="true"><span style={{ width: `${seconds * 100_000 / incident.duration}%` }}/></div>

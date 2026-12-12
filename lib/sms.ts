@@ -52,7 +52,7 @@ export function decodeSms(raw: string) {
   const unavailable = severity.endsWith("U");
   return {
     id, lat: unavailable ? null : lat, lng: unavailable ? null : lng, unavailable,
-    severity: severity[0] === "S" ? "severe" : "minor",
+    severity: severity[0] === "S" ? "severe" as const : "minor" as const,
     sample: severity.endsWith("F"), simulated: id.startsWith("SIM-"),
     blood: blood === "-" ? "Unknown" : blood, contact: contact === "-" ? "" : contact,
     detectedAt: Number(time) * 1000,
