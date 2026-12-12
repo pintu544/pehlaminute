@@ -1,0 +1,8 @@
+[
+  {"id":"parsa-health","name":"Parsa Community Health Unit (fictional)","level":3,"beds":8,"icu":false,"blood":false,"lat":25.911,"lng":85.014},
+  {"id":"sitalpur-stabilization","name":"Sitalpur Stabilisation Centre (fictional)","level":3,"beds":12,"icu":false,"blood":true,"lat":25.863,"lng":85.069},
+  {"id":"sonpur-trauma","name":"Sonpur Trauma Centre (fictional)","level":2,"beds":16,"icu":true,"blood":true,"lat":25.709,"lng":85.174},
+  {"id":"hajipur-trauma","name":"Hajipur Regional Trauma Unit (fictional)","level":2,"beds":20,"icu":true,"blood":true,"lat":25.693,"lng":85.213},
+  {"id":"chapra-emergency","name":"Chapra Emergency Centre (fictional)","level":2,"beds":24,"icu":true,"blood":false,"lat":25.786,"lng":84.744},
+  {"id":"patna-trauma","name":"Patna Advanced Trauma Centre (fictional)","level":1,"beds":32,"icu":true,"blood":true,"lat":25.616,"lng":85.151}
+]

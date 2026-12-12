@@ -1,0 +1,21 @@
+import type { MotionSample } from "./detection";
+
+export const presets = [
+  { id: "crash", hi: "गंभीर टक्कर", en: "Severe crash", detail: "Moving rider, hard impact, then stillness", icon: "impact", before: 48, peak: 7.8, after: 0 },
+  { id: "pothole", hi: "गड्ढे का झटका", en: "Pothole false alarm", detail: "Sharp jolt, with movement continuing", icon: "road", before: 33, peak: 4.5, after: 31 },
+  { id: "drop", hi: "फ़ोन गिरना", en: "Phone drop", detail: "Hard impact while nearly stationary", icon: "phone", before: 2, peak: 6.3, after: 0 },
+  { id: "sliding", hi: "फिसलती टक्कर", en: "Sliding crash", detail: "Hard impact, four seconds of tumbling, then stillness", icon: "impact", before: 48, peak: 7.8, after: 0, tumbleMs: 4000 },
+] as const;
+
+export type Preset = (typeof presets)[number];
+
+export function presetSamples(preset: Preset): MotionSample[] {
+  const tumbleMs = "tumbleMs" in preset ? preset.tumbleMs : 0;
+  return Array.from({ length: 41 + tumbleMs / 100 }, (_, index) => {
+    const at = index * 100;
+    if (index < 20) return { at, g: 0.25 + (index % 4) * 0.12, speedKmh: preset.before };
+    if (index === 20) return { at, g: preset.peak };
+    if (at <= 2000 + tumbleMs) return { at, g: 0.6 + (index % 5) * 0.42, speedKmh: 20 };
+    return { at, g: preset.after ? 0.42 + (index % 5) * 0.18 : 0.04 + (index % 4) * 0.03, speedKmh: preset.after };
+  });
+}

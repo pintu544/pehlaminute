@@ -1,0 +1,6 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.impeccable/review/
+
+.npm-cache/

@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T07:18:01+00:00",
+  "title": "Design System · PehlaMinute",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Matte charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.002 264.5)",
+          "oklch(25% 0.002 264.5)",
+          "oklch(36% 0.003 264.5)",
+          "oklch(47% 0.004 264.5)",
+          "oklch(58% 0.004 264.5)",
+          "oklch(69% 0.004 264.5)",
+          "oklch(82% 0.003 264.5)",
+          "oklch(95% 0.001 264.5)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.002 271.2)",
+          "oklch(25% 0.003 271.2)",
+          "oklch(36% 0.005 271.2)",
+          "oklch(47% 0.006 271.2)",
+          "oklch(58% 0.006 271.2)",
+          "oklch(69% 0.006 271.2)",
+          "oklch(82% 0.004 271.2)",
+          "oklch(95% 0.001 271.2)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Raised charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.002 271.2)",
+          "oklch(25% 0.003 271.2)",
+          "oklch(36% 0.004 271.2)",
+          "oklch(47% 0.005 271.2)",
+          "oklch(58% 0.006 271.2)",
+          "oklch(69% 0.005 271.2)",
+          "oklch(82% 0.004 271.2)",
+          "oklch(95% 0.001 271.2)"
+        ]
+      },
+      "surface-deep": {
+        "role": "neutral",
+        "displayName": "Recessed charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.002 271.1)",
+          "oklch(25% 0.003 271.1)",
+          "oklch(36% 0.005 271.1)",
+          "oklch(47% 0.006 271.1)",
+          "oklch(58% 0.006 271.1)",
+          "oklch(69% 0.006 271.1)",
+          "oklch(82% 0.005 271.1)",
+          "oklch(95% 0.002 271.1)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Panel outline",
+        "tonalRamp": [
+          "oklch(15% 0.002 271.3)",
+          "oklch(25% 0.003 271.3)",
+          "oklch(36% 0.004 271.3)",
+          "oklch(47% 0.005 271.3)",
+          "oklch(58% 0.005 271.3)",
+          "oklch(69% 0.005 271.3)",
+          "oklch(82% 0.004 271.3)",
+          "oklch(95% 0.001 271.3)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15% 0.003 274.7)",
+          "oklch(25% 0.004 274.7)",
+          "oklch(36% 0.006 274.7)",
+          "oklch(47% 0.007 274.7)",
+          "oklch(58% 0.007 274.7)",
+          "oklch(69% 0.007 274.7)",
+          "oklch(82% 0.005 274.7)",
+          "oklch(95% 0.002 274.7)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warm ivory",
+        "tonalRamp": [
+          "oklch(15% 0.004 86.8)",
+          "oklch(25% 0.007 86.8)",
+          "oklch(36% 0.010 86.8)",
+          "oklch(47% 0.012 86.8)",
+          "oklch(58% 0.013 86.8)",
+          "oklch(69% 0.012 86.8)",
+          "oklch(82% 0.010 86.8)",
+          "oklch(95% 0.003 86.8)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Secondary ivory",
+        "tonalRamp": [
+          "oklch(15% 0.004 87.5)",
+          "oklch(25% 0.006 87.5)",
+          "oklch(36% 0.008 87.5)",
+          "oklch(47% 0.010 87.5)",
+          "oklch(58% 0.010 87.5)",
+          "oklch(69% 0.010 87.5)",
+          "oklch(82% 0.008 87.5)",
+          "oklch(95% 0.003 87.5)"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Quiet ivory",
+        "tonalRamp": [
+          "oklch(15% 0.003 84.6)",
+          "oklch(25% 0.005 84.6)",
+          "oklch(36% 0.007 84.6)",
+          "oklch(47% 0.009 84.6)",
+          "oklch(58% 0.009 84.6)",
+          "oklch(69% 0.009 84.6)",
+          "oklch(82% 0.007 84.6)",
+          "oklch(95% 0.002 84.6)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Signal amber",
+        "tonalRamp": [
+          "oklch(15% 0.053 77.3)",
+          "oklch(25% 0.083 77.3)",
+          "oklch(36% 0.117 77.3)",
+          "oklch(47% 0.141 77.3)",
+          "oklch(58% 0.150 77.3)",
+          "oklch(69% 0.143 77.3)",
+          "oklch(82% 0.113 77.3)",
+          "oklch(95% 0.038 77.3)"
+        ]
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber ink",
+        "tonalRamp": [
+          "oklch(15% 0.014 79.1)",
+          "oklch(25% 0.021 79.1)",
+          "oklch(36% 0.030 79.1)",
+          "oklch(47% 0.037 79.1)",
+          "oklch(58% 0.039 79.1)",
+          "oklch(69% 0.037 79.1)",
+          "oklch(82% 0.029 79.1)",
+          "oklch(95% 0.010 79.1)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Emergency red",
+        "tonalRamp": [
+          "oklch(15% 0.058 24.2)",
+          "oklch(25% 0.092 24.2)",
+          "oklch(36% 0.130 24.2)",
+          "oklch(47% 0.157 24.2)",
+          "oklch(58% 0.167 24.2)",
+          "oklch(69% 0.159 24.2)",
+          "oklch(82% 0.125 24.2)",
+          "oklch(95% 0.042 24.2)"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Confirmation green",
+        "tonalRamp": [
+          "oklch(15% 0.026 156.8)",
+          "oklch(25% 0.040 156.8)",
+          "oklch(36% 0.057 156.8)",
+          "oklch(47% 0.069 156.8)",
+          "oklch(58% 0.073 156.8)",
+          "oklch(69% 0.070 156.8)",
+          "oklch(82% 0.055 156.8)",
+          "oklch(95% 0.018 156.8)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus amber",
+        "tonalRamp": [
+          "oklch(15% 0.040 82.5)",
+          "oklch(25% 0.063 82.5)",
+          "oklch(36% 0.089 82.5)",
+          "oklch(47% 0.107 82.5)",
+          "oklch(58% 0.114 82.5)",
+          "oklch(69% 0.108 82.5)",
+          "oklch(82% 0.085 82.5)",
+          "oklch(95% 0.028 82.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Page heading",
+        "purpose": "Primary Hindi-first route heading."
+      },
+      "title": {
+        "displayName": "Section heading",
+        "purpose": "Panel and section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Instructions and supporting detail."
+      },
+      "label": {
+        "displayName": "Status text",
+        "purpose": "Compact written status or data source."
+      },
+      "timer": {
+        "displayName": "Countdown",
+        "purpose": "Tabular remaining seconds."
+      }
+    },
+    "motion": [
+      {
+        "name": "button-transition",
+        "value": "150ms",
+        "purpose": "Button background and border state changes."
+      },
+      {
+        "name": "countdown-progress",
+        "value": "200ms linear",
+        "purpose": "Width updates to the remaining-time bar."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Transition and animation duration under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-panels",
+        "value": "940px"
+      },
+      {
+        "name": "stacked-layout",
+        "value": "720px"
+      },
+      {
+        "name": "narrow-mobile",
+        "value": "440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Button for the roadside workflow.",
+      "html": "<button class=\"ds-button-primary\">अलर्ट स्वीकार करें / Accept alert</button>",
+      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 14px; border: 1px solid transparent; border-radius: 9px; font-weight: 700; text-align: center; line-height: 1.25; transition: background-color 150ms, border-color 150ms; } .ds-button-primary { background: var(--amber, #ffbb45); color: var(--amber-ink, #231703); } .ds-button-primary:hover:not(:disabled) { background: #ffce72; } .ds-button-primary:disabled { cursor: default; opacity: .54; } .ds-button-primary:focus-visible { outline: 2px solid var(--focus, #ffd37f); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-button-primary { transition-duration: 0.01ms !important; } }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary Button for the roadside workflow.",
+      "html": "<button class=\"ds-button-secondary\">मदद गाइड / Bystander guide</button>",
+      "css": ".ds-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 14px; border: 1px solid transparent; border-radius: 9px; font-weight: 700; text-align: center; line-height: 1.25; transition: background-color 150ms, border-color 150ms; } .ds-button-secondary { border-color: #545355; background: #292a2d; color: var(--text, #f5f1e8); } .ds-button-secondary:hover:not(:disabled) { background: #343334; border-color: #817260; } .ds-button-secondary:disabled { cursor: default; opacity: .54; } .ds-button-secondary:focus-visible { outline: 2px solid var(--focus, #ffd37f); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-button-secondary { transition-duration: 0.01ms !important; } }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Recessed profile input.",
+      "html": "<input class=\"ds-field\" aria-label=\"वाहन / Vehicle\" placeholder=\"वाहन / Vehicle\">",
+      "css": ".ds-field { width: 100%; min-width: 0; min-height: 48px; color: var(--text, #f5f1e8); background: var(--surface-deep, #151619); border: 1px solid #58595c; border-radius: 8px; padding: 10px; accent-color: var(--amber, #ffbb45); } .ds-field:focus-visible { outline: 2px solid var(--focus, #ffd37f); outline-offset: 4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Bilingual page links with a selected state.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\"><span>राइड</span><small class=\"ds-nav-en\">Ride</small></a><a href=\"#\"><span>रिस्पॉन्डर</span><small class=\"ds-nav-en\">Responder</small></a></nav>",
+      "css": ".ds-nav { display: flex; gap: 5px; } .ds-nav { background: var(--surface-deep, #151619); } .ds-nav a { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid transparent; border-radius: 9px; font-weight: 600; font-size: .85rem; line-height: 1.17; color: var(--muted, #b9b6af); } .ds-nav a { flex-direction: column; justify-content: center; align-items: start; gap: 0; text-decoration: none; box-sizing: border-box; } .ds-nav a[aria-current] { color: var(--amber, #ffbb45); background: #302718; border-color: #544021; } .ds-nav a:hover { background: var(--surface, #242528); color: var(--text, #f5f1e8); } .ds-nav-en { display: block; color: var(--muted, #b9b6af); font-size: .78em; font-weight: 500; letter-spacing: 0; line-height: 1.3; } .ds-nav .ds-nav-en { margin-top: 2px; font-size: .75rem; } .ds-nav a:focus-visible { outline: 2px solid var(--focus, #ffd37f); outline-offset: 4px; }"
+    },
+    {
+      "name": "Status tag",
+      "kind": "chip",
+      "refersTo": "status-tag",
+      "description": "Compact text status, shown here with the simulation treatment.",
+      "html": "<span class=\"ds-tag ds-tag-amber\"><span class=\"ds-dot\" aria-hidden=\"true\"></span>SIMULATED</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 7px; align-self: center; max-width: 100%; min-height: 25px; padding: 4px 8px; border-radius: 6px; border: 1px solid #4a4b4d; background: #27282b; color: #e2dfd9; width: fit-content; font: 700 .69rem/1.15 var(--latin, \"Pehla Latin\", system-ui, sans-serif); letter-spacing: .055em; } .ds-tag.ds-tag-amber { color: #ffd58c; background: #362914; border-color: #634c27; } .ds-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: 0 0 7px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Outlined charcoal container for related content.",
+      "html": "<section class=\"ds-panel\"><strong>अलर्ट विवरण</strong><span class=\"ds-panel-en\">Alert detail</span></section>",
+      "css": ".ds-panel { background: var(--panel, #1c1d20); border: 1px solid var(--border, #393a3d); border-radius: var(--radius, 14px); padding: 23px; min-width: 0; } .ds-panel { color: var(--text, #f5f1e8); } .ds-panel-en { display: block; color: var(--muted, #b9b6af); font-size: .78em; font-weight: 500; letter-spacing: 0; line-height: 1.3; }"
+    },
+    {
+      "name": "Countdown",
+      "kind": "custom",
+      "refersTo": "countdown",
+      "description": "Emergency timer with a full-width cancellation action.",
+      "html": "<section class=\"ds-countdown\"><div class=\"ds-countdown-content\"><strong>संभावित दुर्घटना</strong><span class=\"ds-timer\">15</span><div class=\"ds-track\"><span></span></div><button class=\"ds-cancel\">मैं ठीक हूँ / I’m OK · Cancel alert</button></div></section>",
+      "css": ".ds-countdown { width: min(100% - 24px, 490px); max-height: calc(100% - 24px); overflow: auto; padding: 0; background: #251a1c; border: 1px solid #b7615c; border-radius: 17px; color: var(--text, #f5f1e8); } .ds-countdown-content { padding: 23px; text-align: center; } .ds-timer { color: var(--red, #ff7772); font-size: 7.4rem; font-weight: 800; line-height: 1.07; letter-spacing: -.04em; } .ds-timer { display: block; font-family: var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; } .ds-track { background: #573334; height: 6px; border-radius: 3px; margin: 5px auto 16px; } .ds-track span { display: block; background: var(--red, #ff7772); height: 100%; border-radius: inherit; transition: width 200ms linear; } .ds-track span { width: 100%; } .ds-cancel { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 8px 14px; border: 1px solid transparent; border-radius: 9px; font-weight: 700; text-align: center; line-height: 1.25; transition: background-color 150ms, border-color 150ms; } .ds-cancel { display: grid; grid-template-columns: auto auto; width: 100%; min-height: 81px; gap: 4px 12px; font-size: 1.34rem; background: #ffdb9b; color: var(--amber-ink, #231703); } .ds-cancel { grid-template-columns: 1fr; } .ds-cancel:hover { background: #ffe8bb; } .ds-cancel:focus-visible { outline: 2px solid var(--focus, #ffd37f); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-track span, .ds-cancel { transition-duration: 0.01ms !important; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Night highway instrument",
+    "overview": "Matte charcoal surfaces, warm ivory type, and spare line icons carry the visual language across Ride, Responder, Bystander, and Evidence. Hindi leads each bilingual label. English appears directly underneath.\n\nThe Ride screen puts the arm control above the motion trace. Escalation takes over with a large red timer and a full-width cancel button. Dispatch states and simulated data remain visible in text throughout the handoff.",
+    "keyCharacteristics": [
+      "Hindi-first labels with secondary English",
+      "Amber actions, red escalation, and green confirmation",
+      "Tabular numerals for timers, readings, and estimated travel"
+    ],
+    "dos": [
+      "Do keep Hindi first and place its English label immediately beneath it.",
+      "Do keep sample and simulated labels beside the affected data.",
+      "Do give primary actions a 48px minimum height and a visible focus outline.",
+      "Do pair each status color with a written label."
+    ]
+  }
+}

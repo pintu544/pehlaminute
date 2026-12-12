@@ -1,0 +1,216 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { formatLatency, type Alert } from "../lib/alerts";
+import { changeAlert, useAlertFeed } from "../lib/browser-store";
+import { rankFacilities } from "../lib/facilities";
+import { decodeSms } from "../lib/sms";
+import { Bi } from "./chrome";
+import { Icon } from "./icons";
+import { SmsPanel } from "./sms-panel";
+
+const time = (at: number) => new Intl.DateTimeFormat("en-IN", {
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+}).format(at);
+
+function Timeline({ alert }: { alert: Alert }) {
+  const steps: { hi: string; en: string; at: number | undefined }[] = [
+    { hi: "पहचान", en: "Classified", at: alert.detectedAt },
+    { hi: "उलटी गिनती", en: "Countdown", at: alert.countdownAt },
+    { hi: "भेजा गया", en: "Sent", at: alert.sentAt },
+    { hi: "स्वीकार", en: "Accepted", at: alert.acceptedAt },
+    { hi: "अस्पताल चुना", en: "Assigned", at: alert.assignedAt },
+  ];
+  return <ol className="timeline" aria-label="Alert timeline">{steps.map(({ hi, en, at }) =>
+    <li key={en} className={at ? "complete" : ""}>
+      <span className="timeline-node" aria-hidden="true">{at && <Icon name="check" size={12}/>}</span>
+      <div><Bi hi={hi} en={en}/><span lang="en" className="mono">{at ? time(at) : "Pending"}</span></div>
+    </li>,
+  )}</ol>;
+}
+
+function DecodeTester() {
+  const [packet, setPacket] = useState("");
+  const [decoded, setDecoded] = useState<ReturnType<typeof decodeSms>>();
+  const [error, setError] = useState("");
+  function decode(event: FormEvent) {
+    event.preventDefault();
+    try { setDecoded(decodeSms(packet)); setError(""); }
+    catch (failure) { setDecoded(undefined); setError((failure as Error).message); }
+  }
+
+  return <section className="panel decoder" aria-labelledby="decode-title">
+    <div className="section-title"><span className="section-icon"><Icon name="message"/></span><h2 id="decode-title"><Bi hi="SMS पैकेट जाँचें" en="SMS packet decoder"/></h2></div>
+    <form onSubmit={decode}>
+      <label htmlFor="decode-packet"><Bi hi="SMS या PM1 पैकेट पेस्ट करें" en="Paste the SMS or PM1 packet"/></label>
+      <textarea id="decode-packet" rows={3} maxLength={340} value={packet} onChange={(event) => { setPacket(event.target.value); setDecoded(undefined); setError(""); }} required/>
+      <button className="button secondary" type="submit">पैकेट जाँचें / Decode packet <Icon name="arrow" size={17}/></button>
+    </form>
+    <div role="status">
+      {error && <p className="status-note error">{error}</p>}
+      {decoded && <div className="decoded"><strong><Icon name="check" size={16}/> चेकसम सही / Checksum valid</strong>
+        <dl className="detail-grid">
+          <div><dt>Packet</dt><dd className="mono">{decoded.id}</dd></div>
+          <div><dt>Severity estimate</dt><dd>{decoded.severity}{decoded.simulated ? " · SIMULATED" : ""}</dd></div>
+          <div><dt>Position</dt><dd className="mono">{decoded.unavailable ? "Location unavailable" : `${decoded.lat}, ${decoded.lng} · ${decoded.sample ? "SAMPLE LOCATION" : "GPS"}`}</dd></div>
+          <div><dt>Classified</dt><dd>{new Date(decoded.detectedAt).toLocaleString("en-IN")}</dd></div>
+          <div><dt>Blood group · Contact</dt><dd>{decoded.blood} · {decoded.contact || "Unspecified"}</dd></div>
+        </dl></div>}
+    </div>
+  </section>;
+}
+
+export function Dashboard() {
+  const { inbox, alerts, online, connected } = useAlertFeed(true);
+  const [selected, choose] = useState("");
+  const [selection, chooseFacility] = useState<{ alert: string; facility: string }>();
+  const [busy, setBusy] = useState(false);
+  const [actionStatus, setActionStatus] = useState<{ action: "accept" | "assign"; text: string }>();
+  const [sharing, setSharing] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
+  const [now, setNow] = useState(0);
+  const shareInput = useRef<HTMLInputElement>(null);
+  const alert = alerts.find((item) => item.id === selected) ?? alerts[0];
+  const detectedAt = alert?.detectedAt;
+  const location = alert?.location;
+  const ranking = alert && location && location.source !== "unavailable"
+    ? rankFacilities(location, alert.severity, (now - alert.detectedAt) / 60_000) : [];
+  const facilityId = selection?.alert === alert?.id ? selection?.facility : ranking[0]?.id;
+  const assigned = ranking.find((facility) => facility.id === alert?.facilityId);
+  const maxKm = Math.max(1, ...ranking.map((facility) => facility.km));
+  const maxEta = Math.max(1, ...ranking.map((facility) => facility.eta));
+  const shareUrl = inbox ? `${window.location.origin}/dashboard#inbox=${inbox}` : "";
+
+  useEffect(() => {
+    if (detectedAt === undefined) return;
+    const tick = () => setNow(Date.now());
+    tick();
+    const interval = window.setInterval(tick, 1000);
+    return () => window.clearInterval(interval);
+  }, [detectedAt]);
+
+  async function advance(action: "accept" | "assign") {
+    if (!inbox || !alert || busy) return;
+    setBusy(true);
+    setActionStatus(undefined);
+    try {
+      await changeAlert(inbox, alert, action, action === "assign" ? facilityId : undefined);
+      setActionStatus({ action, text: action === "accept" ? "अलर्ट स्वीकार किया गया / Alert accepted." : "डेमो असाइनमेंट दर्ज / Demo assignment recorded." });
+    } catch (error) {
+      setActionStatus({ action, text: error instanceof Error ? error.message : "Action could not be saved. Try again." });
+    } finally { setBusy(false); }
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyStatus("लिंक कॉपी हो गया / Dashboard link copied.");
+    } catch {
+      shareInput.current?.focus();
+      shareInput.current?.select();
+      setCopyStatus("लिंक चुना गया / Use your device’s Copy action.");
+    }
+  }
+
+  return <>
+    <section className="page-head">
+      <div><h1><Bi hi="रिस्पॉन्डर डैशबोर्ड" en="Responder dashboard"/></h1>
+        <p>अलर्ट देखें, स्वीकार करें और सैंपल सुविधा चुनें।<br/><span lang="en">Review alerts and record a demo facility assignment.</span></p></div>
+      <div className="heading-meta">
+        <span className={connected ? "tag good" : "tag amber"}><span className="signal-dot"/>{!online ? "OFFLINE · LOCAL INBOX" : connected ? "API CONNECTED · 2 s POLL" : "LOCAL INBOX · SYNC CHECK"}</span>
+        <button type="button" className="button secondary" disabled={!inbox} aria-expanded={sharing} aria-controls="share-dashboard" onClick={() => setSharing(!sharing)}>लिंक साझा करें / Share dashboard</button>
+      </div>
+    </section>
+    <section id="share-dashboard" hidden={!sharing} className="panel share-panel" aria-label="Share private dashboard link">
+      <p>Link holders can view and update this demo inbox. Share it with your test responder.</p>
+      <div className="button-row"><input aria-label="Private dashboard link" ref={shareInput} readOnly value={shareUrl}/>
+      <button className="button secondary" type="button" onClick={copyLink}><Icon name="copy" size={17}/> कॉपी / Copy link</button></div>
+      <p className="inline-status" role="status">{copyStatus}</p>
+    </section>
+
+    <div className="dashboard-grid">
+      <section className="panel inbox" aria-labelledby="inbox-title">
+        <div className="panel-top"><div className="section-title"><span className="section-icon"><Icon name="inbox"/></span><h2 id="inbox-title"><Bi hi="नए अलर्ट" en="Alert inbox"/></h2></div><span className="tag mono">{alerts.length}</span></div>
+        {alerts.length ? <ul className="inbox-list">{alerts.map((item) => <li key={item.id}>
+          <button className="inbox-item" type="button" disabled={busy} aria-pressed={item.id === alert?.id} onClick={() => { choose(item.id); setActionStatus(undefined); }}>
+            <span className="inbox-item-top"><strong>{item.profile.name || (item.source === "simulated" ? "Simulated ride" : "Unnamed rider")}</strong><time className="mono" dateTime={new Date(item.detectedAt).toISOString()}>{time(item.detectedAt)}</time></span>
+            <span>{item.location.source === "unavailable" ? "Location unavailable" : item.landmark ?? "No landmark"} · {item.source === "simulated" ? "SIMULATED" : "Device"}</span>
+            <span className="inbox-item-top"><span className={`tag ${item.severity === "minor" ? "amber" : "red"}`}>{item.severity.toUpperCase()}</span><small>{item.assignedAt ? "Assigned" : item.acceptedAt ? "Accepted" : item.sentAt ? "New" : item.deliveryError ? "Delivery failed" : "Queued"}</small></span>
+          </button>
+        </li>)}</ul> : <div className="empty-inbox"><p>अभी कोई अलर्ट नहीं।<br/><span className="muted">Run Severe crash on Ride to send a test alert.</span></p>
+          <a href="/" className="button secondary">राइड खोलें / Open Ride <Icon name="arrow" size={17}/></a></div>}
+      </section>
+
+      {alert ? <div className="dashboard-workspace">
+        <section className="panel incident-panel" aria-labelledby="incident-title">
+          <div className="panel-top"><div className="section-title"><span className="section-icon red"><Icon name="alert"/></span>
+            <h2 id="incident-title"><Bi hi="अलर्ट विवरण" en="Alert detail"/></h2></div>
+            <div className="badges"><span className={`tag ${alert.severity === "minor" ? "amber" : "red"}`}>{alert.severity.toUpperCase()} ESTIMATE</span><span className="tag">{alert.source === "simulated" ? "SIMULATED" : "DEVICE MOTION"}</span></div>
+          </div>
+          <p className="event-id mono">{alert.id}</p>
+          {alert.severity === "minor" && <p className="status-note">सुरक्षा जाँच से अलर्ट / Check-in escalation</p>}
+          <dl className="detail-grid">
+            <div><dt><Bi hi="राइडर" en="Rider"/></dt><dd>{alert.profile.name || "Unspecified"}</dd></div>
+            <div><dt><Bi hi="रक्त समूह" en="Blood group"/></dt><dd>{alert.profile.blood}</dd></div>
+            <div><dt><Bi hi="आपातकालीन संपर्क" en="Emergency contact"/></dt><dd>{alert.profile.contact || "Unspecified"}</dd></div>
+            <div><dt><Bi hi="वाहन" en="Vehicle"/></dt><dd>{alert.profile.vehicle || "Unspecified"}</dd></div>
+            <div><dt><Bi hi="स्थान" en="Position"/></dt><dd>{alert.location.source === "unavailable"
+              ? <Bi hi="स्थान उपलब्ध नहीं" en="Location unavailable"/>
+              : <span className="mono">{alert.location.lat.toFixed(5)}, {alert.location.lng.toFixed(5)}<small>{alert.location.source === "sample"
+                ? "SAMPLE LOCATION · Bihar" : `DEVICE GPS${alert.location.accuracy === undefined ? "" : ` · ±${Math.round(alert.location.accuracy)} m reported`}`}</small></span>}</dd></div>
+            {alert.location.source !== "unavailable" && <div><dt><Bi hi="पास का संकेत" en="Nearest fixture landmark"/></dt><dd>{alert.landmark ?? "Outside landmark coverage"}</dd></div>}
+            <div><dt><Bi hi="अधिकतम झटका" en="Peak impact"/></dt><dd className="mono">{alert.peakG.toFixed(1)} g</dd></div>
+            <div><dt><Bi hi="भेजने में समय" en="Classification → API receipt"/></dt><dd className="mono">{alert.sentAt ? formatLatency(alert) : alert.deliveryError ? "API rejected the alert" : "Awaiting API receipt"}</dd></div>
+          </dl>
+          <Timeline alert={alert}/>
+          <div className="button-row">
+            <button className="button primary" type="button" disabled={!alert.sentAt || Boolean(alert.acceptedAt) || busy || !online}
+              onClick={() => { void advance("accept"); }}><Icon name="check" size={17}/>{alert.acceptedAt ? "स्वीकार किया / Accepted" : "अलर्ट स्वीकार करें / Accept alert"}</button>
+            {assigned && <span className="status-note">Assigned · {assigned.name} (sample)</span>}
+          </div>
+          {!alert.sentAt && !alert.deliveryError && <p className="muted">Local copy · Accept becomes available after API receipt.</p>}
+          <p className="inline-status" role="status">{actionStatus?.action === "accept" ? actionStatus.text : ""}</p>
+        </section>
+
+        <section className="panel facilities" aria-labelledby="facility-title">
+          <div className="panel-top"><div className="section-title"><span className="section-icon"><Icon name="hospital"/></span>
+            <h2 id="facility-title"><Bi hi="ट्रॉमा सुविधाएँ" en="Ranked trauma facilities"/></h2></div><span className="tag amber">SAMPLE DATA</span></div>
+          {ranking.length ? <>
+            <p className="muted">Golden-hour budget = 60 min − time since classification − ETA from the scene. ETA uses straight-line distance × 1.35 at 45 km/h. Estimate ambulance arrival, traffic and any onward transfer separately.</p>
+            <div className="facility-actions">
+              <button type="button" className="button primary" disabled={!alert.acceptedAt || Boolean(alert.assignedAt) || !facilityId || busy || !online}
+                onClick={() => { void advance("assign"); }}><Icon name="hospital" size={17}/>{alert.assignedAt ? "सुविधा चुनी गई / Assigned" : "सुविधा चुनें / Assign facility"}</button>
+              {!alert.acceptedAt && <span className="muted">स्वीकार करने के बाद चुनें। / Accept the alert first.</span>}
+              <p className="inline-status" role="status">{actionStatus?.action === "assign" ? actionStatus.text : ""}</p>
+            </div>
+            <fieldset className="facility-list"><legend className="sr-only">Choose sample facility</legend>
+              {ranking.map((facility) => <label className="facility" key={facility.id}>
+                <input type="radio" name="facility" checked={facility.id === (alert.facilityId ?? facilityId)}
+                  disabled={Boolean(alert.assignedAt) || busy} onChange={() => chooseFacility({ alert: alert.id, facility: facility.id })}/>
+                <span className="facility-body">
+                  <span className="facility-title"><strong>{facility.name}</strong>
+                    {facility.stabilise && <span className="tag good">STABILISE NEAREST</span>}
+                    {facility.definitive && <span className="tag amber">DEFINITIVE TRAUMA</span>}
+                  </span>
+                  <span className="muted">Level {facility.level} · {facility.beds} sample beds · {facility.icu ? "ICU" : "No ICU"} · {facility.blood ? "Blood bank" : "No blood bank"}</span>
+                  <span className="facility-bars">
+                    <span><span>Distance <b className="mono">{facility.km.toFixed(1)} km</b></span><span className="bar"><span style={{ width: `${facility.km / maxKm * 100}%` }}/></span></span>
+                    <span><span>ETA <b className="mono">{facility.eta} min</b></span><span className="bar eta"><span style={{ width: `${facility.eta / maxEta * 100}%` }}/></span></span>
+                  </span>
+                  <span className={facility.overBudget ? "status-note error" : "ranking-reasons"}>
+                    {facility.overBudget ? `Over budget · ${Math.ceil(-facility.budgetMinutes)} min over` : `Golden-hour budget · ${Math.floor(facility.budgetMinutes)} min left`}
+                  </span>
+                  {facility.reasons.length > 0 && <span className="ranking-reasons">{facility.reasons.join(" · ")}</span>}
+                </span>
+              </label>)}
+            </fieldset>
+          </> : location?.source === "unavailable"
+            ? <p className="status-note error">स्थान उपलब्ध नहीं। / Location unavailable. Add a location through the responder’s usual process before choosing a destination.</p>
+            : <p className="status-note">यह स्थान सैंपल क्षेत्र से बाहर है। / This position is outside the Parsa sample area.</p>}
+        </section>
+        <section className="panel"><SmsPanel key={alert.id} alert={alert} online={online}/></section>
+      </div> : <section className="panel dashboard-empty"><Icon name="dashboard" size={36}/><h2><Bi hi="अलर्ट का इंतज़ार" en="Waiting for an alert"/></h2><p>अलर्ट आने पर यहाँ समयरेखा और सैंपल सुविधाएँ दिखेंगी।<br/><span className="muted">The incident timeline and ranked facilities appear here after a test alert.</span></p></section>}
+      <DecodeTester/>
+    </div>
+  </>;
+}
