@@ -18,6 +18,7 @@ const csp = [
 ].join("; ");
 
 const config: NextConfig = {
+  output: "standalone",
   turbopack: { root: process.cwd() },
   async headers() {
     return [{ source: "/:path*", headers: [
